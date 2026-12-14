@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "edgevision-context"
+version = "0.1.0"
+description = "Reusable PyTorch attention layers (TDA, MC-SCAM, TEMAM, GCCA) and edge-ready models for spoilage and engagement detection"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+dependencies = ["torch>=1.12", "numpy>=1.22"]
+keywords = ["attention", "computer vision", "edge AI", "food quality", "student engagement", "pytorch"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Topic :: Scientific/Engineering :: Image Recognition",
+]
+
+[project.optional-dependencies]
+data = ["torchvision>=0.13", "pillow"]
+edge = ["onnx", "onnxruntime", "pillow"]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+include = ["edgevision*"]
